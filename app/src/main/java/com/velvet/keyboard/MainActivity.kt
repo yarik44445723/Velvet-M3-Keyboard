@@ -12,7 +12,13 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import android.widget.*
+import android.widget.EditText
+import android.widget.HorizontalScrollView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : Activity() {
 
@@ -29,7 +35,6 @@ class MainActivity : Activity() {
             setPadding(dp(20), dp(24), dp(20), dp(36))
         }
 
-        // Шапка Material 3
         root.addView(TextView(this).apply {
             text = "Velvet M3 Keyboard"
             textSize = 28f
@@ -43,7 +48,6 @@ class MainActivity : Activity() {
             setPadding(0, dp(4), 0, dp(16))
         })
 
-        // Кнопки включения
         root.addView(createM3Button("1. Включить Velvet M3 в настройках", "#38BDF8", "#001E2B") {
             startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
         })
@@ -52,7 +56,6 @@ class MainActivity : Activity() {
             imm.showInputMethodPicker()
         })
 
-        // Тестовое поле прямо в настройках
         val testInput = EditText(this).apply {
             hint = "Нажмите сюда, чтобы сразу проверить клавиатуру..."
             setHintTextColor(Color.parseColor("#64748B"))
@@ -71,7 +74,6 @@ class MainActivity : Activity() {
         }
         root.addView(testInput)
 
-        // Переключатели функций (Цифровой ряд и Т9)
         root.addView(createSectionHeader("Удобство и функции"))
         root.addView(createSwitchCard(
             "Верхний ряд цифр (1–0)",
@@ -89,7 +91,6 @@ class MainActivity : Activity() {
             prefs.edit().putBoolean("enable_t9", isChecked).apply()
         })
 
-        // Темы оформления
         root.addView(createSectionHeader("Темы клавиатуры (8 стилей)"))
         val themes = listOf(
             Triple("AMOLED Чёрная", "#000000", "#141416"),
@@ -112,7 +113,6 @@ class MainActivity : Activity() {
             })
         }
 
-        // Цвета радуги + Чёрный и Белый
         root.addView(createSectionHeader("Цвет акцента и подсветки (Радуга)"))
         val palette = listOf(
             "Чёрный" to "#18181B",
@@ -158,7 +158,6 @@ class MainActivity : Activity() {
         colorScroll.addView(colorStrip)
         root.addView(colorScroll)
 
-        // Анимации
         root.addView(createSectionHeader("Анимация нажатия и появления"))
         val animations = listOf(
             "Пружина (отскок клавиши)" to 1,
@@ -173,7 +172,6 @@ class MainActivity : Activity() {
             })
         }
 
-        // Форма и размер клавиш
         root.addView(createSectionHeader("Форма и размер клавиш"))
         val shapes = listOf(
             "Скруглённые капсулы (Material 3)" to 16,
@@ -188,7 +186,6 @@ class MainActivity : Activity() {
             })
         }
 
-        // Звуки печати
         root.addView(createSectionHeader("Звук печати клавиш"))
         val sounds = listOf(
             "Без звука" to 0,
@@ -204,7 +201,6 @@ class MainActivity : Activity() {
             })
         }
 
-        // Настройка ИИ
         root.addView(createSectionHeader("Встроенный ИИ-помощник"))
         val apiInput = EditText(this).apply {
             hint = "API-ключ (OpenAI / OpenRouter) или оставьте пустым"
@@ -241,3 +237,6 @@ class MainActivity : Activity() {
         setPadding(0, dp(22), 0, dp(8))
     }
 
+    private fun createM3Button(label: String, bgHex: String, textHex: String, onClick: () -> Unit): TextView {
+        return TextView(this).apply {
+            text = label
