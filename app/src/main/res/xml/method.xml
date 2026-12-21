@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<input-method xmlns:android="http://android.com"
+    android:settingsActivity="com.velvet.keyboard.MainActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype
+        android:label="Русский (Velvet M3)"
+        android:imeSubtypeLocale="ru_RU"
+        android:imeSubtypeMode="keyboard" />
+    <subtype
+        android:label="English (Velvet M3)"
+        android:imeSubtypeLocale="en_US"
+        android:imeSubtypeMode="keyboard" />
+</input-method>
